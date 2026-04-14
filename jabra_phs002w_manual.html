@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jabra Speak 510 사용 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1ec;
+    --surface: #ffffff;
+    --surface2: #ede9e2;
+    --border: #d8d2c8;
+    --accent: #0066cc;
+    --accent2: #1a8a4a;
+    --accent3: #cc2200;
+    --accent4: #cc7700;
+    --text: #1a1a1a;
+    --text-sub: #666057;
+    --card-bg: #ffffff;
+    --jabra: #0066cc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.6;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: #002855;
+    color: #fff;
+    padding: 56px 40px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 36px;
+    background: var(--bg);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #a8d4ff;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+  .hero h1 .brand { color: #a8d4ff; }
+  .hero h1 .model { color: #ffffff; }
+  .hero-sub { color: rgba(255,255,255,0.6); font-size: 1rem; font-weight: 300; margin-bottom: 36px; }
+
+  /* Device SVG */
+  .device-wrap { display: flex; justify-content: center; margin-bottom: 8px; }
+
+  /* ─── NAV ─── */
+  .nav-pills {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px 20px;
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-pill {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    color: var(--text-sub);
+    font-size: 13px; font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-pill:hover, .nav-pill.active {
+    background: #002855;
+    border-color: #002855;
+    color: #fff;
+  }
+
+  /* ─── MAIN ─── */
+  .main { max-width: 900px; margin: 0 auto; padding: 48px 20px 80px; }
+
+  /* Section header */
+  .section-head {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-icon {
+    width: 46px; height: 46px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .si-blue   { background: #e6f0ff; }
+  .si-green  { background: #e6f7ee; }
+  .si-orange { background: #fff4e0; }
+  .si-red    { background: #ffeeec; }
+  .si-purple { background: #f0eeff; }
+
+  .section-title { font-size: 1.3rem; font-weight: 800; }
+  .section-title small { display: block; font-size: 0.78rem; color: var(--text-sub); font-weight: 400; margin-top: 2px; }
+
+  section { margin-bottom: 64px; scroll-margin-top: 80px; }
+
+  /* ─── STEPS ─── */
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex; align-items: flex-start; gap: 16px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .step-card:hover { border-color: var(--jabra); box-shadow: 0 4px 18px rgba(0,102,204,0.08); }
+  .step-num {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: #002855; color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .step-body { flex: 1; }
+  .step-body strong { font-size: 0.97rem; font-weight: 700; display: block; margin-bottom: 4px; }
+  .step-body p { font-size: 0.86rem; color: var(--text-sub); }
+  .step-emoji { font-size: 1.9rem; flex-shrink: 0; }
+
+  /* ─── CONNECTION BADGES ─── */
+  .conn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+  .conn-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 18px;
+    transition: all 0.2s;
+  }
+  .conn-card.featured { border-color: var(--jabra); background: #f0f7ff; }
+  .conn-card .cc-icon { font-size: 2rem; margin-bottom: 10px; }
+  .conn-card .cc-title { font-size: 0.97rem; font-weight: 800; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+  .conn-card .cc-desc { font-size: 0.82rem; color: var(--text-sub); }
+  .rec-tag {
+    display: inline-block;
+    background: var(--jabra);
+    color: #fff;
+    font-size: 10px; font-weight: 700;
+    padding: 2px 7px; border-radius: 4px;
+  }
+
+  /* ─── SPEC BAR ─── */
+  .spec-bar {
+    background: #002855;
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+  }
+  .spec-item .sp-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .spec-item .sp-value { font-size: 1.05rem; font-weight: 700; color: #a8d4ff; font-family: 'DM Mono', monospace; }
+
+  /* ─── PAIRING FLOW ─── */
+  .pair-flow { display: flex; gap: 0; overflow-x: auto; padding-bottom: 8px; }
+  .pair-step { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 120px; }
+  .pair-inner {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 12px;
+    text-align: center;
+    width: 100%;
+    transition: border-color 0.2s;
+  }
+  .pair-inner:hover { border-color: var(--accent2); }
+  .pair-inner .pi-icon { font-size: 2rem; margin-bottom: 8px; }
+  .pair-inner .pi-num { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent2); letter-spacing: 1px; margin-bottom: 3px; }
+  .pair-inner .pi-title { font-size: 0.86rem; font-weight: 700; margin-bottom: 3px; }
+  .pair-inner .pi-desc { font-size: 0.74rem; color: var(--text-sub); }
+  .pair-arrow { display: flex; align-items: center; padding: 0 5px; color: var(--accent2); font-size: 1.3rem; flex-shrink: 0; }
+
+  /* ─── DUAL CONNECT ─── */
+  .dual-box {
+    background: linear-gradient(135deg, #002855, #004488);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 16px;
+    color: #fff;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .dual-box .db-icon { font-size: 2.2rem; flex-shrink: 0; }
+  .dual-box .db-title { font-size: 0.97rem; font-weight: 700; color: #a8d4ff; margin-bottom: 4px; }
+  .dual-box .db-desc { font-size: 0.84rem; color: rgba(255,255,255,0.7); }
+
+  /* ─── BUTTON GRID ─── */
+  .btn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 13px; }
+  .btn-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 16px;
+    transition: all 0.2s;
+  }
+  .btn-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+  .btn-card .bi { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 11px; }
+  .btn-card .bn { font-size: 0.92rem; font-weight: 700; margin-bottom: 7px; }
+  .btn-card .ba span { font-size: 0.78rem; color: var(--text-sub); display: flex; align-items: center; gap: 4px; margin-bottom: 3px; }
+  .btn-card .ba span::before { content: '▸'; color: var(--jabra); font-size: 9px; }
+
+  /* ─── LED TABLE ─── */
+  .led-list { display: flex; flex-direction: column; gap: 9px; }
+  .led-row {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 18px;
+  }
+  .led-dot { width: 15px; height: 15px; border-radius: 50%; flex-shrink: 0; }
+  .led-row .lm strong { display: block; font-size: 0.88rem; font-weight: 700; }
+  .led-row .lm span { font-size: 0.78rem; color: var(--text-sub); }
+
+  /* ─── FAQ ─── */
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  .faq-item {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 15px 20px;
+    font-weight: 600; font-size: 0.92rem;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .faq-q:hover { background: var(--surface2); }
+  .faq-q .fi { color: var(--accent3); margin-right: 9px; font-size: 1.05rem; }
+  .faq-toggle {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--text-sub); flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); background: #ffeeec; color: var(--accent3); }
+  .faq-a {
+    display: none;
+    padding: 12px 20px 16px;
+    font-size: 0.85rem; color: var(--text-sub);
+    border-top: 1px solid var(--border);
+    line-height: 1.75;
+  }
+  .faq-item.open .faq-a { display: block; }
+  .tip-box {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fff8e6; border: 1px solid #f0d580;
+    border-radius: 6px; padding: 4px 10px;
+    font-size: 0.79rem; color: #996600; margin-top: 8px;
+  }
+
+  /* ─── CAUTION ─── */
+  .caution-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 13px; }
+  .caution-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .caution-card.do   { border-left: 3px solid var(--accent2); }
+  .caution-card.dont { border-left: 3px solid var(--accent3); }
+  .caution-card.info { border-left: 3px solid var(--jabra); }
+  .caution-card .ci { font-size: 1.8rem; margin-bottom: 9px; }
+  .caution-card .ct { font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+  .caution-card .cd { font-size: 0.8rem; color: var(--text-sub); line-height: 1.65; }
+
+  /* ─── CHECKLIST ─── */
+  .checklist-box {
+    background: #f0f7ff;
+    border: 1.5px solid #b3d4ff;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 28px;
+  }
+  .checklist-box .cl-title { font-size: 0.92rem; font-weight: 800; color: var(--jabra); margin-bottom: 14px; }
+  .checklist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 9px; }
+  .checklist-grid label {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.84rem; color: var(--text-sub); cursor: pointer;
+  }
+  .checklist-grid input[type=checkbox] { accent-color: var(--jabra); width: 15px; height: 15px; flex-shrink: 0; }
+
+  /* ─── INFO BOX ─── */
+  .info-box {
+    background: #f0f7ff; border: 1.5px solid #b3d4ff;
+    border-radius: 10px; padding: 13px 18px;
+    font-size: 0.84rem; color: #004488; margin-top: 16px;
+  }
+
+  /* ─── SCROLL TOP ─── */
+  .scroll-top {
+    position: fixed; bottom: 28px; right: 28px;
+    width: 42px; height: 42px;
+    background: #002855; color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0,40,85,0.35);
+    transition: background 0.2s;
+  }
+  .scroll-top:hover { background: #004488; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 26px 20px;
+    background: #002855;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+  }
+  footer span { color: #a8d4ff; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .conn-grid { grid-template-columns: 1fr; }
+    .pair-flow { flex-direction: column; }
+    .pair-arrow { transform: rotate(90deg); justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-badge">Employee Quick Guide · 직원용 사용 가이드</div>
+  <h1>
+    <span class="brand">Jabra</span><br>
+    <span class="model">Speak 510</span>
+  </h1>
+  <p class="hero-sub">회의용 블루투스 스피커폰 — 어디서든 5분 안에 시작</p>
+  <div class="device-wrap">
+    <!-- Jabra Speak 510 SVG illustration -->
+    <svg width="240" height="110" viewBox="0 0 240 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Shadow -->
+      <ellipse cx="120" cy="100" rx="88" ry="8" fill="rgba(0,0,0,0.18)"/>
+      <!-- Bottom body -->
+      <ellipse cx="120" cy="78" rx="90" ry="22" fill="#001f44" stroke="#003370" stroke-width="1.2"/>
+      <!-- Main top face -->
+      <ellipse cx="120" cy="64" rx="90" ry="22" fill="#003780" stroke="#0055bb" stroke-width="1.2"/>
+      <!-- Inner face (lighter) -->
+      <ellipse cx="120" cy="62" rx="82" ry="19" fill="#004499"/>
+      <!-- Grille ring -->
+      <ellipse cx="120" cy="62" rx="46" ry="13" fill="#002266" stroke="#0044aa" stroke-width="1"/>
+      <!-- Grille dots -->
+      <circle cx="106" cy="62" r="2.2" fill="#003388"/>
+      <circle cx="113" cy="58" r="2.2" fill="#003388"/>
+      <circle cx="120" cy="56" r="2.2" fill="#003388"/>
+      <circle cx="127" cy="58" r="2.2" fill="#003388"/>
+      <circle cx="134" cy="62" r="2.2" fill="#003388"/>
+      <circle cx="127" cy="66" r="2.2" fill="#003388"/>
+      <circle cx="120" cy="68" r="2.2" fill="#003388"/>
+      <circle cx="113" cy="66" r="2.2" fill="#003388"/>
+      <circle cx="120" cy="62" r="3" fill="#002255"/>
+      <!-- Buttons: left side -->
+      <!-- Power -->
+      <circle cx="42" cy="62" r="9" fill="#002255" stroke="#0055bb" stroke-width="1.2"/>
+      <text x="42" y="66.5" text-anchor="middle" fill="#a8d4ff" font-size="10" font-family="sans-serif">⏻</text>
+      <!-- Mute -->
+      <circle cx="64" cy="62" r="9" fill="#002255" stroke="#0055bb" stroke-width="1.2"/>
+      <text x="64" y="66.5" text-anchor="middle" fill="#a8d4ff" font-size="10" font-family="sans-serif">🎤</text>
+      <!-- Buttons: right side -->
+      <!-- Vol up -->
+      <circle cx="176" cy="62" r="9" fill="#002255" stroke="#0055bb" stroke-width="1.2"/>
+      <text x="176" y="67" text-anchor="middle" fill="#a8d4ff" font-size="13" font-family="sans-serif">＋</text>
+      <!-- Vol down -->
+      <circle cx="198" cy="62" r="9" fill="#002255" stroke="#0055bb" stroke-width="1.2"/>
+      <text x="198" y="67" text-anchor="middle" fill="#a8d4ff" font-size="14" font-family="sans-serif">－</text>
+      <!-- BT button -->
+      <ellipse cx="120" cy="46" rx="10" ry="6" fill="#0055cc" stroke="#a8d4ff" stroke-width="1"/>
+      <text x="120" y="49.5" text-anchor="middle" fill="#fff" font-size="7" font-family="sans-serif">BT</text>
+      <!-- LED indicators -->
+      <circle cx="80" cy="50" r="3" fill="#00cc66" opacity="0.9"/>
+      <circle cx="160" cy="50" r="3" fill="#4488ff" opacity="0.9"/>
+      <!-- USB port -->
+      <rect x="113" y="78" width="14" height="5" rx="2" fill="#001f44" stroke="#003370" stroke-width="1"/>
+      <text x="120" y="82.5" text-anchor="middle" fill="#4488ff" font-size="5" font-family="sans-serif">USB-A</text>
+    </svg>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-pills">
+  <a href="#connect" class="nav-pill">🔌 연결 방법</a>
+  <a href="#bluetooth" class="nav-pill">📶 블루투스</a>
+  <a href="#buttons" class="nav-pill">🎛 버튼 기능</a>
+  <a href="#faq" class="nav-pill">❓ 문제 해결</a>
+  <a href="#caution" class="nav-pill">⚠️ 주의사항</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- ① 연결 방법 -->
+  <section id="connect">
+    <div class="section-head">
+      <div class="section-icon si-blue">🔌</div>
+      <div>
+        <div class="section-title">연결 방법 <span style="color:var(--jabra);font-size:0.82rem;">Connection</span></div>
+        <div class="section-title"><small>USB 유선 또는 블루투스 무선, 두 가지로 연결할 수 있습니다</small></div>
+      </div>
+    </div>
+
+    <div class="conn-grid">
+      <div class="conn-card featured">
+        <div class="cc-icon">🔵</div>
+        <div class="cc-title">USB 유선 연결 <span class="rec-tag">추천</span></div>
+        <div class="cc-desc">USB 케이블을 PC에 꽂으면 자동 인식 및 전원 ON. 드라이버 설치 불필요. 동시에 충전도 가능.</div>
+      </div>
+      <div class="conn-card">
+        <div class="cc-icon">📶</div>
+        <div class="cc-title">블루투스 무선 연결</div>
+        <div class="cc-desc">최초 1회 페어링 후 자동 연결. Jabra Link 370 동글을 사용하면 더 안정적인 무선 연결 가능.</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <strong>📦 기기를 테이블 중앙에 놓기</strong>
+          <p>전방향(옴니디렉셔널) 마이크 내장으로 어느 방향에서도 균등하게 소리를 잡습니다. 중앙 배치를 권장합니다.</p>
+        </div>
+        <div class="step-emoji">🗺️</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <strong>🔌 USB 케이블로 PC에 연결</strong>
+          <p>동봉된 USB 케이블을 기기와 PC/노트북에 연결합니다. 기기가 자동으로 켜지며 LED가 점등됩니다.</p>
+        </div>
+        <div class="step-emoji">💻</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <strong>🔊 PC 오디오 장치 선택</strong>
+          <p><b>Windows:</b> 제어판 → 소리 → "Jabra SPEAK 510" 기본 장치로 설정<br><b>Mac:</b> 시스템 설정 → 사운드 → 입/출력 모두 "Jabra SPEAK 510" 선택</p>
+        </div>
+        <div class="step-emoji">⚙️</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <strong>🎙 화상회의 앱 오디오 장치 설정</strong>
+          <p>Zoom·Teams·Google Meet 등의 앱 설정에서 마이크/스피커를 <b>"Jabra SPEAK 510"</b>으로 변경하면 완료.</p>
+        </div>
+        <div class="step-emoji">🎉</div>
+      </div>
+    </div>
+
+    <div class="spec-bar">
+      <div class="spec-item"><div class="sp-label">배터리</div><div class="sp-value">15시간</div></div>
+      <div class="spec-item"><div class="sp-label">블루투스</div><div class="sp-value">BT 3.0</div></div>
+      <div class="spec-item"><div class="sp-label">마이크</div><div class="sp-value">전방향</div></div>
+      <div class="spec-item"><div class="sp-label">연결 방식</div><div class="sp-value">USB / BT</div></div>
+      <div class="spec-item"><div class="sp-label">동시 연결</div><div class="sp-value">PC+폰</div></div>
+    </div>
+  </section>
+
+  <!-- ② 블루투스 페어링 -->
+  <section id="bluetooth">
+    <div class="section-head">
+      <div class="section-icon si-green">📶</div>
+      <div>
+        <div class="section-title">블루투스 페어링 <span style="color:var(--accent2);font-size:0.82rem;">Bluetooth Pairing</span></div>
+        <div class="section-title"><small>최초 1회 페어링 후 전원을 켜면 자동 연결됩니다</small></div>
+      </div>
+    </div>
+
+    <div class="pair-flow">
+      <div class="pair-step">
+        <div class="pair-inner">
+          <div class="pi-icon">⏻</div>
+          <div class="pi-num">STEP 01</div>
+          <div class="pi-title">전원 켜기</div>
+          <div class="pi-desc">전원 버튼을 2초간 길게 눌러요</div>
+        </div>
+      </div>
+      <div class="pair-arrow">→</div>
+      <div class="pair-step">
+        <div class="pair-inner">
+          <div class="pi-icon">🔵</div>
+          <div class="pi-num">STEP 02</div>
+          <div class="pi-title">BT 버튼 누르기</div>
+          <div class="pi-desc">블루투스 버튼을 2초간 길게 누르면 파란불 깜빡</div>
+        </div>
+      </div>
+      <div class="pair-arrow">→</div>
+      <div class="pair-step">
+        <div class="pair-inner">
+          <div class="pi-icon">🔉</div>
+          <div class="pi-num">STEP 03</div>
+          <div class="pi-title">음성 안내 확인</div>
+          <div class="pi-desc">기기에서 연결 안내 음성이 들려요</div>
+        </div>
+      </div>
+      <div class="pair-arrow">→</div>
+      <div class="pair-step">
+        <div class="pair-inner">
+          <div class="pi-icon">📱</div>
+          <div class="pi-num">STEP 04</div>
+          <div class="pi-title">기기에서 검색</div>
+          <div class="pi-desc">블루투스 설정 → "Jabra SPEAK 510" 선택</div>
+        </div>
+      </div>
+      <div class="pair-arrow">→</div>
+      <div class="pair-step">
+        <div class="pair-inner">
+          <div class="pi-icon">🔑</div>
+          <div class="pi-num">STEP 05</div>
+          <div class="pi-title">비밀번호 입력</div>
+          <div class="pi-desc">요청 시 <b style="font-family:'DM Mono',monospace;">0000</b> 입력</div>
+        </div>
+      </div>
+      <div class="pair-arrow">→</div>
+      <div class="pair-step">
+        <div class="pair-inner">
+          <div class="pi-icon">✅</div>
+          <div class="pi-num">STEP 06</div>
+          <div class="pi-title">연결 완료</div>
+          <div class="pi-desc">파란불 천천히 깜빡이면 연결 성공!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dual-box" style="margin-top:16px;">
+      <div class="db-icon">🔗</div>
+      <div>
+        <div class="db-title">✨ PC + 스마트폰 동시 연결 지원!</div>
+        <div class="db-desc">USB로 PC에 연결하면서, 동시에 블루투스로 스마트폰도 연결할 수 있습니다. 두 기기의 소리를 모두 스피커폰으로 출력하고 통화도 전환할 수 있어요.</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      💡 <strong>Jabra Link 370 동글 사용 시:</strong> USB 동글을 PC에 꽂고 블루투스 버튼을 2초 눌러 연결하면 더 안정적인 무선 연결이 가능합니다. Speak 510+ 모델은 동글과 사전 페어링되어 있어 바로 사용 가능합니다.
+    </div>
+  </section>
+
+  <!-- ③ 버튼 기능 -->
+  <section id="buttons">
+    <div class="section-head">
+      <div class="section-icon si-orange">🎛</div>
+      <div>
+        <div class="section-title">버튼 & 기능 설명 <span style="color:var(--accent4);font-size:0.82rem;">Buttons & Functions</span></div>
+        <div class="section-title"><small>각 버튼을 눌렀을 때 어떤 동작이 실행되는지 확인하세요</small></div>
+      </div>
+    </div>
+
+    <div class="btn-grid">
+      <div class="btn-card">
+        <div class="bi" style="background:#e6f0ff;">⏻</div>
+        <div class="bn" style="color:var(--jabra);">전원 버튼</div>
+        <div class="ba">
+          <span>2초 길게 → 전원 ON / OFF</span>
+          <span>USB 연결 시 자동 ON</span>
+          <span>30분 미사용 시 자동 OFF</span>
+        </div>
+      </div>
+      <div class="btn-card">
+        <div class="bi" style="background:#ffeeec;">🎤</div>
+        <div class="bn" style="color:var(--accent3);">음소거 버튼</div>
+        <div class="ba">
+          <span>한 번 누름 → 마이크 ON/OFF</span>
+          <span>빨간 LED → 현재 음소거 상태</span>
+        </div>
+      </div>
+      <div class="btn-card">
+        <div class="bi" style="background:#e6f7ee;">🔊</div>
+        <div class="bn" style="color:var(--accent2);">볼륨 + 버튼</div>
+        <div class="ba">
+          <span>한 번 누름 → 볼륨 올리기</span>
+          <span>통화 중 눌러서 음량 조절</span>
+        </div>
+      </div>
+      <div class="btn-card">
+        <div class="bi" style="background:#e6f7ee;">🔉</div>
+        <div class="bn" style="color:var(--accent2);">볼륨 - 버튼</div>
+        <div class="ba">
+          <span>한 번 누름 → 볼륨 낮추기</span>
+          <span>통화 중 눌러서 음량 조절</span>
+        </div>
+      </div>
+      <div class="btn-card">
+        <div class="bi" style="background:#e6f0ff;">📞</div>
+        <div class="bn" style="color:var(--jabra);">통화 버튼 <small style="font-weight:400;color:var(--text-sub);">(중앙)</small></div>
+        <div class="ba">
+          <span>한 번 누름 → 통화 수락/종료</span>
+          <span>2초 길게 → 통화 거절</span>
+          <span>수신 중 누름 → 통화 연결</span>
+        </div>
+      </div>
+      <div class="btn-card">
+        <div class="bi" style="background:#e6f0ff;">📶</div>
+        <div class="bn" style="color:var(--jabra);">블루투스 버튼</div>
+        <div class="ba">
+          <span>한 번 누름 → 연결/해제</span>
+          <span>2초 길게 → 페어링 모드 진입</span>
+          <span>8초 길게 → 헤드셋 연결 모드</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LED 상태 -->
+    <div style="margin-top:28px;">
+      <h3 style="font-size:0.88rem; font-weight:800; color:var(--text-sub); text-transform:uppercase; letter-spacing:1px; margin-bottom:13px;">💡 LED 상태 표시</h3>
+      <div class="led-list">
+        <div class="led-row">
+          <div class="led-dot" style="background:#4488ff; box-shadow:0 0 6px #4488ff;"></div>
+          <div class="lm"><strong>파란색 빠르게 깜빡</strong><span>블루투스 페어링 대기 중</span></div>
+        </div>
+        <div class="led-row">
+          <div class="led-dot" style="background:#4488ff; box-shadow:0 0 6px #4488ff;"></div>
+          <div class="lm"><strong>파란색 천천히 깜빡</strong><span>블루투스 연결됨</span></div>
+        </div>
+        <div class="led-row">
+          <div class="led-dot" style="background:#ff3300; box-shadow:0 0 6px #ff3300;"></div>
+          <div class="lm"><strong>빨간색 점등</strong><span>마이크 음소거 (뮤트) 상태</span></div>
+        </div>
+        <div class="led-row">
+          <div class="led-dot" style="background:#ff3300; box-shadow:0 0 6px #ff3300;"></div>
+          <div class="lm"><strong>빨간색 점등 (배터리)</strong><span>배터리 충전 중</span></div>
+        </div>
+        <div class="led-row">
+          <div class="led-dot" style="background:#00cc55; box-shadow:0 0 6px #00cc55;"></div>
+          <div class="lm"><strong>초록색 1분 점등</strong><span>배터리 충전 완료</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ FAQ -->
+  <section id="faq">
+    <div class="section-head">
+      <div class="section-icon si-red">❓</div>
+      <div>
+        <div class="section-title">문제 해결 FAQ <span style="color:var(--accent3);font-size:0.82rem;">Troubleshooting</span></div>
+        <div class="section-title"><small>회의 전 자주 발생하는 문제와 빠른 해결법</small></div>
+      </div>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span><span class="fi">🔇</span>상대방이 내 목소리를 못 듣는다</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">
+          <b>① 음소거 확인</b> — LED 빨간불 점등 시 음소거 상태. 🎤 버튼을 눌러 해제하세요.<br><br>
+          <b>② 화상회의 앱 마이크 설정</b> — Zoom/Teams/Google Meet 오디오 설정에서 마이크를 <b>"Jabra SPEAK 510"</b>으로 변경하세요.<br><br>
+          <b>③ 거리 확인</b> — 전방향 마이크 기준, 기기 반경 1~2m 내에 있는 것이 좋습니다.
+          <div class="tip-box">💡 앱 내 마이크 테스트 기능으로 사전 확인하세요.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span><span class="fi">🔈</span>소리가 안 나온다 / 스피커가 작동하지 않는다</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">
+          <b>① 볼륨 확인</b> — 볼륨 + 버튼을 눌러 볼륨을 높이세요.<br><br>
+          <b>② PC 기본 오디오 장치 확인</b> — Windows: 제어판 → 소리 → "Jabra SPEAK 510"을 기본 장치로 설정 / Mac: 시스템 설정 → 사운드 → 출력 장치 변경<br><br>
+          <b>③ USB 케이블 재연결</b> — USB를 뽑았다가 다시 꽂아보세요.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span><span class="fi">📶</span>블루투스 연결이 안 된다 / 자꾸 끊긴다</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">
+          <b>① 기존 페어링 삭제 후 재시도</b> — 기기 블루투스 설정에서 "Jabra SPEAK 510"을 삭제한 뒤, 전원을 껐다 켜고 다시 페어링하세요.<br><br>
+          <b>② 비밀번호 확인</b> — 연결 중 비밀번호를 물어보면 <b>0000</b>을 입력하세요.<br><br>
+          <b>③ 거리 및 장애물</b> — 처음 페어링 시 1m 이내 거리를 유지하고, 금속 파티션이나 두꺼운 벽은 피하세요.
+          <div class="tip-box">💡 Jabra Link 370 USB 동글을 사용하면 훨씬 안정적인 무선 연결이 가능합니다.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span><span class="fi">🌀</span>에코(울림)나 하울링이 발생한다</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">
+          <b>① 노트북 내장 스피커 음소거</b> — Jabra와 노트북 내장 스피커가 동시에 켜져 있으면 에코가 발생합니다. 노트북 스피커를 음소거하거나 오디오 출력을 Jabra 하나로만 설정하세요.<br><br>
+          <b>② 볼륨 낮추기</b> — 스피커 볼륨이 너무 높으면 마이크가 잡아 에코를 만듭니다.<br><br>
+          <b>③ 기기 위치 조정</b> — 유리나 딱딱한 반사면으로부터 30cm 이상 거리를 두세요.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span><span class="fi">🔋</span>배터리가 빨리 닳는다 / 충전이 안 된다</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">
+          <b>① 충전 방법</b> — 동봉된 USB 케이블로 PC나 USB 충전기에 연결하세요. 충전 중 배터리 LED가 빨간색으로 점등됩니다.<br><br>
+          <b>② 충전 완료 확인</b> — 충전이 완료되면 초록색 LED가 1분간 점등된 후 꺼집니다.<br><br>
+          <b>③ 자동 절전 기능</b> — 30분간 연결/사용이 없으면 자동으로 전원이 꺼집니다. 정상 동작입니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span><span class="fi">💻</span>PC가 기기를 인식하지 못한다</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">
+          <b>① 다른 USB 포트 시도</b> — USB 허브 대신 PC 본체 USB 포트에 직접 연결해보세요.<br><br>
+          <b>② Jabra Direct 설치</b> — <b>jabra.com/direct</b>에서 Jabra Direct를 설치하면 드라이버가 자동으로 설정되고 펌웨어 업데이트도 가능합니다.<br><br>
+          <b>③ 케이블 점검</b> — 다른 USB 케이블로 테스트해보세요.
+          <div class="tip-box">💡 Jabra Direct는 기기 관리, 펌웨어 업데이트, Smart 버튼 설정에 유용합니다.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑤ 주의사항 -->
+  <section id="caution">
+    <div class="section-head">
+      <div class="section-icon si-purple">⚠️</div>
+      <div>
+        <div class="section-title">주의사항 & 관리법 <span style="color:#6644cc;font-size:0.82rem;">Care & Safety</span></div>
+        <div class="section-title"><small>기기를 안전하게 오래 사용하기 위한 안내</small></div>
+      </div>
+    </div>
+
+    <div class="caution-grid">
+      <div class="caution-card do">
+        <div class="ci">✅</div>
+        <div class="ct" style="color:var(--accent2);">올바른 사용</div>
+        <div class="cd">마른 부드러운 천으로 닦기<br>원래 제공된 케이블 사용하기<br>실내 상온(0~40°C)에서 사용<br>Jabra Direct로 펌웨어 업데이트</div>
+      </div>
+      <div class="caution-card dont">
+        <div class="ci">🚫</div>
+        <div class="ct" style="color:var(--accent3);">하지 말 것</div>
+        <div class="cd">물·음료 위에 올려두지 않기<br>비·액체에 노출 금지<br>떨어뜨리거나 충격 주지 않기<br>분해 또는 임의 수리 금지</div>
+      </div>
+      <div class="caution-card dont">
+        <div class="ci">🌡️</div>
+        <div class="ct" style="color:var(--accent3);">온도 주의</div>
+        <div class="cd">70°C 이상 / -20°C 이하 환경 금지<br>직사광선에 장시간 노출 금지<br>차량 내 장시간 방치 주의</div>
+      </div>
+      <div class="caution-card info">
+        <div class="ci">🔒</div>
+        <div class="ct" style="color:var(--jabra);">보관 안내</div>
+        <div class="cd">미사용 시 전원 끄고 보관<br>서늘하고 건조한 곳 보관 권장<br>동봉된 파우치에 넣어 보관</div>
+      </div>
+      <div class="caution-card info">
+        <div class="ci">🔧</div>
+        <div class="ct" style="color:var(--jabra);">고장/문의</div>
+        <div class="cd">임의 수리 금지 (보증 무효화)<br>총무팀 또는 IT 지원팀에 문의<br>Jabra 지원: jabra.com/speak510</div>
+      </div>
+      <div class="caution-card do">
+        <div class="ci">♻️</div>
+        <div class="ct" style="color:var(--accent2);">폐기 안내</div>
+        <div class="cd">일반 폐기물로 버리지 않기<br>전자제품 분리수거함에 배출<br>지역 규정에 따라 처리</div>
+      </div>
+    </div>
+
+    <!-- 회의 전 체크리스트 -->
+    <div class="checklist-box">
+      <div class="cl-title">⚡ 회의 시작 전 30초 체크리스트</div>
+      <div class="checklist-grid">
+        <label><input type="checkbox"> 기기 테이블 중앙에 배치</label>
+        <label><input type="checkbox"> USB 연결 또는 블루투스 연결 확인</label>
+        <label><input type="checkbox"> LED 파란색(연결됨) 확인</label>
+        <label><input type="checkbox"> 화상회의 앱 오디오 장치 설정</label>
+        <label><input type="checkbox"> 마이크 빨간불(음소거) 해제 확인</label>
+        <label><input type="checkbox"> 볼륨 적정 수준 확인</label>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Jabra Speak 510 (PHS002W) 직원용 사용 가이드 — 내부 문서</p>
+  <p style="margin-top:6px;">문의: <span>IT 지원팀</span> · Jabra 지원 페이지: <span>jabra.com/speak510</span></p>
+</footer>
+
+<a href="#top" class="scroll-top">↑</a>
+
+<script>
+  function toggleFaq(el) {
+    el.parentElement.classList.toggle('open');
+  }
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const pills = document.querySelectorAll('.nav-pill');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+    pills.forEach(p => p.classList.toggle('active', p.getAttribute('href') === '#' + cur));
+  });
+</script>
+
+</body>
+</html>
